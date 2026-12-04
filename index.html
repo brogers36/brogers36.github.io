@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon M. A. Rogers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, personal; a linguist's home page that also hosts a community project
+   IDEA: a field notebook from the Chilean coast that opens onto the apps as a lit-up night band
+   PICTURE: his own photos as page banners; the Apps tab reuses the hub's night palette, icons and real recordings of each app
+   COLOUR and TYPE: white and deep ink, sea teal, hub gold and red as accents; Source Serif 4 titles, Inter text
+   LAYOUT: sticky name, tabs and a three-way language switch; one view per tab, routed on the hash */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#16191f,#e9ecf1);--mute:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#e3e6eb,#262b35);--soft:light-dark(#f4f6f8,#161a22);--teal:light-dark(#1f7a73,#4fb8ad);
+--gold:#e8b53c;--night:#171530;--night2:#211d43}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}h3{font-size:22px;margin:28px 0 10px}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lede{font-size:18px;color:var(--mute);max-width:64ch;margin:0 0 24px}
+/* languages */
+html[data-ui=en] [data-l]:not([data-l=en]),html[data-ui=es] [data-l]:not([data-l=es]),html[data-ui=arn] [data-l]:not([data-l=arn]){display:none!important}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:8px max(5vw,16px);max-width:1200px;margin:0 auto}
+.nm{font-family:"Source Serif 4",serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:500 14px Inter,sans-serif;min-height:38px;padding:0 12px;border:0;border-radius:99px;background:transparent;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:2px;margin:0 -10px}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:8px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--teal);border-radius:8px 8px 0 0;font-weight:600}
+nav a.appsl{color:var(--teal)}
+/* views */
+.view[hidden]{display:none}
+.banner{height:clamp(150px,26vw,280px);background:#334 center/cover no-repeat}
+.hero{position:relative;min-height:min(70vh,600px);display:flex;align-items:flex-end;background:#3c5a78 center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,0) 35%,rgba(10,20,35,.72))}
+.hero .in{position:relative;z-index:1;color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1200px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02}
+.hero p{font-size:clamp(17px,2vw,21px);margin:12px 0 0;max-width:46ch}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .tags span.t{font-size:14px;padding:5px 12px;border:1px solid rgba(255,255,255,.55);border-radius:99px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,4vw,56px);align-items:start}
+.bio{font-size:17px;max-width:70ch;margin:0}
+.side img{width:100%;height:auto;border-radius:14px;display:block}
+.contact{margin-top:18px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.contact .lb{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:10px}
+.promo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px;padding:18px 20px;border-radius:16px;background:var(--night);color:#e9e4f5;text-decoration:none}
+.promo .ics{display:flex;gap:6px}.promo .ics img{width:40px;height:40px;border-radius:9px}
+.promo strong{display:block;color:#fff;font-size:17px}.promo span.s{font-size:14.5px;color:#c9c3dc}
+.promo .go{margin-left:auto;color:var(--gold);font-weight:600}
+/* apps */
+.apps{background:var(--night);color:#ece7f6;min-height:60vh}
+.apps h2{color:#fff}.apps .lede{color:#c9c3dc}
+.hub{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--night2);border:1px solid #3a3466;border-radius:18px;padding:20px 22px;margin:8px 0 26px}
+.hub img{width:48px;height:48px;border-radius:10px}
+.hub .t{flex:1 1 280px}.hub .t strong{display:block;font-size:19px;color:#fff}.hub .t span.s{color:#c9c3dc;font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border:1px solid #3a3466;border-radius:99px;color:#ece7f6;text-decoration:none;font-size:15px}
+.jump a img{width:32px;height:32px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.gold{background:var(--gold);color:#1b1630}.btn.teal{background:#3aa596;color:#0f1f1d}.btn.ghost{border:1px solid #4a437a;color:#f3efe4}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 32px;align-items:start;background:var(--night2);border:1px solid #352f60;border-radius:20px;padding:24px;margin-bottom:20px}
+.app.wide{grid-template-columns:minmax(0,1fr)}
+.app .hd{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.app .hd img{width:64px;height:64px;border-radius:14px;flex:none}
+.app .k{font-size:13px;color:var(--gold);font-weight:500}
+.app h3{margin:2px 0 0;color:#fff;font-size:26px}
+.app .gl{font-size:14.5px;color:#b9b2d2;font-style:italic;margin:0 0 10px}
+.app p.ll{margin:0 0 10px;color:#e4dff0;max-width:62ch}
+.app ul{margin:0 0 16px;padding-left:18px;color:#d3cde6;font-size:15px}.app li{margin:4px 0}
+.app .act{display:flex;flex-wrap:wrap;gap:8px}
+.vid{margin:0}
+.vid video{display:block;width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:1/2;border:1px solid #3a3466}
+.vid.wide video{aspect-ratio:806/384}
+.vid figcaption{font-size:13.5px;color:#b9b2d2;margin-top:8px}
+.note{margin-top:8px;font-size:15px;color:#c9c3dc;max-width:75ch}
+/* lists */
+.pubs{list-style:none;padding:0;margin:0}
+.pubs li{padding:12px 0;border-bottom:1px solid var(--line);padding-left:1.4em;text-indent:-1.4em}
+.pubs li:last-child{border-bottom:0}
+.me{font-weight:600}
+details{border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:14px 0;background:var(--bg)}
+details[open]{padding-bottom:8px}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600;font-size:17px;list-style:none;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:400;width:1em;color:var(--teal);font-size:22px}
+details[open] summary::before{content:"\2212"}
+summary .c{font-weight:400;color:var(--mute);font-size:14px;margin-left:auto}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 40px}
+.diss{border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:10px 0 24px}.diss p{margin:4px 0}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.course{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.course h3{margin:0 0 4px;font-size:20px}.course .yr{color:var(--mute);font-size:14px;margin-bottom:10px}
+.course ul{margin:0;padding-left:18px;font-size:15px}.course li{margin:4px 0}
+.tl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 18px;margin:0}
+.tl dt{color:var(--mute);font-size:15px;white-space:nowrap;padding-top:8px}
+.tl dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.small{font-size:15px;color:var(--mute)}
+.fn{font-size:14px;color:var(--mute);margin-top:18px}
+footer{background:var(--night);color:#c9c3dc;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--gold)}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.app .vid:not(.wide){max-width:300px}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.side{max-width:260px}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.tl dt{padding-top:12px}.tl dd{padding-top:0}nav a{padding:10px 7px;font-size:14px}.lang button{padding:0 9px;font-size:13px}.app{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="nm" href="#home">Brandon M. A. Rogers</a>
+<div class="lang" role="group" aria-label="Language / Idioma / Kewün">
+<button type="button" data-set="en" aria-pressed="true">English</button>
+<button type="button" data-set="es" aria-pressed="false">Español</button>
+<button type="button" data-set="arn" aria-pressed="false">Mapudungun</button>
+</div>
+<nav aria-label="Sections">
+<a href="#home"><span data-l="en">Home</span><span data-l="es" lang="es">Inicio</span><span data-l="arn" lang="arn">Iñche</span></a>
+<a href="#apps" class="appsl"><span data-l="en">Apps</span><span data-l="es" lang="es">Apps</span><span data-l="arn" lang="arn">Pu app</span></a>
+<a href="#research"><span data-l="en">Research</span><span data-l="es" lang="es">Investigación</span><span data-l="arn" lang="arn">Inarumen</span></a>
+<a href="#teaching"><span data-l="en">Teaching</span><span data-l="es" lang="es">Docencia</span><span data-l="arn" lang="arn">Kimeltun</span></a>
+<a href="#cv">CV</a>
+</nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+<section class="hero" style="background-image:url('img/home.jpg')">
+<div class="in">
+<h1>Brandon M. A. Rogers</h1>
+<p><span data-l="en">Assistant Professor of Hispanic Linguistics, Brigham Young University</span><span data-l="es" lang="es">Profesor asistente de lingüística hispánica, Brigham Young University</span><span data-l="arn" lang="arn">Kimeltufe Brigham Young University mew</span></p>
+<div class="tags"><span class="t"><span data-l="en">Prosody</span><span data-l="es" lang="es">Prosodia</span><span data-l="arn" lang="arn">Prosodia</span></span><span class="t"><span data-l="en">Sociophonetics</span><span data-l="es" lang="es">Sociofonética</span><span data-l="arn" lang="arn">Sociofonética</span></span><span class="t"><span data-l="en">Language contact</span><span data-l="es" lang="es">Contacto lingüístico</span><span data-l="arn" lang="arn">Trawülechi kewün</span></span><span class="t"><span data-l="en">Chilean Spanish</span><span data-l="es" lang="es">Español de Chile</span><span data-l="arn" lang="arn">Chilemapu kastellano</span></span><span class="t">Mapudungun</span></div>
+</div>
+</section>
+<section class="band"><div class="wrap about">
+<div>
+<h2><span data-l="en">About</span><span data-l="es" lang="es">Sobre mí</span><span data-l="arn" lang="arn">Iñche</span></h2>
+<p class="bio ll" data-l="en">My name is Brandon Rogers, and I am currently an Assistant Professor of Hispanic Linguistics and at Brigham Young University. Language, I believe, is one of the most, if not the most, complex function of which we as human beings are capable. My specific interests are how language, communicates different meanings at a prosodic level (intonation, speech rhythm, and stress), at a social level, and when in contact with other languages. My research has looked at the unique intonational patterns of Chilean Spanish and their pragmatic and prosodic origins in Mapudungun and general contact with Mapudungun. I have also studied how individual phones (sounds) vary according to social factors (i.e. age, gender, socioeconomic stratification etc.) and linguistic factors in Chilean and Peruvian Spanish, and how the sound systems of Miami-Cuban Spanish and English influence one another. Likewise, in my classes I seek to use my research interests and findings to facilitate increased interest and comprehension of linguistics and the human language.</p>
+<p class="bio ll" data-l="es" lang="es">Mi nombre es Brandon Rogers, y soy profesor asistente de lingüística hispánica y traducción/interpretación en la Universidad Brigham Young en EEUU. A mi parecer, el lenguaje humano es una de las funciones más complejas de las que los humanos somos capaces. En específico, me interesan las varias formas en las que los humanos se comunican en sus lenguas correspondientes a nivel prosódico (la entonación, el ritmo del habla, la acentuación etc.) a nivel social y en situaciones de contacto lingüístico. Investigo algunos de los patrones entonativos singulares del español chileno y sus orígenes pragmáticos y prosódicos en el mapudungun y el contacto general con el mapudungun. Asimismo, investigo la variación fonética (de sonidos) en el español chileno y peruano de acuerdo con factores sociales (p.ej. grupo etario, sexo, estratificación socioeconómica etc.) y factores lingüísticos, al igual que los cambios fonéticos en el español y el inglés de la comunidad cubana en Miami y cómo esas lenguas motivan dichos cambios. Además, en mis clases procuro integrar mis intereses académicos e investigativos para así motivar un aumento de comprensión e interés en la lingüística y el lenguaje humano.</p>
+<p class="bio ll" data-l="arn" lang="arn">Iñche ta Brandon Rogers pingen tati. Kewün dungun kimelkefiñ, kafey wirilen ka dungulen rulpadungun kimelfe iñche Brigham Young University pingechi fütra kimeltuwe ruka mew Etawuniw mapu. Pu che ñi pepi dunguken ta doy küdawngechi dungu pu iñchiñ chengen taiñ nielchi pepiluwün tati trokifiñ iñche. Doy duamyekefiñ ta pu che ñi chumngechi dunguwken ñi fillke kewün mew, müngel prosódico dungu (fill wünülün: entonacion, ritmo, kafey acentuacion dungu), chumngechi kakelen awkiñ dungu ñi chem chengen mew ta che, kafey trawülechi kewün mew. Iñche ta inarumeken kastellanodungukelu Chilemapu mew ñi wünülün tuwülu mapuchedungun kisu ñi pragmatica engu prosodia dungu mew. Ka femngechi ngüneltukefiñ Chilemapu ka Perumapu kastellano dungun ñi chumngechi kaleken engu awkiñ mew, fey pu che ñi femken (ñi tunten tripantu nien mew, ñi wentru well domongen mew, ñi ülmen well kuñifallngen mew, kake kay) kafey pu che ñi chumngechi dunguken. Miami kara mülechi Kufawapi che kastellanodungukelu ka inglesdungukelu ñi chumngechi kakelen awkiñ dungu mew ka inarumekefiñ, kafey ñi chumngechi tüfachi epu kewün ñi kakünuwün welukontu engu. Iñche ka adümülcheken chew ñi konkülen tañi inarumen küdaw, fey pu chillkatufe ñi doy küpa adümyeafiel kewün kimün mew ka pu che ñi pepiluwün dunguael.</p>
+<a class="promo" href="#apps">
+<span class="ics"><img src="img/i_rpg.png" alt=""><img src="img/i_game.png" alt=""><img src="img/i_dict.png" alt=""><img src="img/i_verb.png" alt=""><img src="img/i_ruka.png" alt=""></span>
+<span><strong><span data-l="en">Mapudungun apps</span><span data-l="es" lang="es">Apps de mapudungun</span><span data-l="arn" lang="arn">Mapudungun pu app</span></strong><span class="s"><span data-l="en">Five free apps for learning and using Mapudungun, with videos.</span><span data-l="es" lang="es">Cinco apps gratuitas para aprender y usar el mapudungun, con videos.</span><span data-l="arn" lang="arn">Kechu app kimal mapudungun. Kullingekelay turpu.</span></span></span>
+<span class="go"><span data-l="en">See the apps →</span><span data-l="es" lang="es">Ver las apps →</span><span data-l="arn" lang="arn">Pu app →</span></span>
+</a>
+</div>
+<aside class="side">
+<img src="img/family.jpg" alt="Brandon Rogers with his family" width="214" height="380">
+<div class="contact">
+<strong><span data-l="en">Contact information</span><span data-l="es" lang="es">Contacto</span><span data-l="arn" lang="arn">Contacto</span></strong>
+<span class="lb">Email</span>brandon.rogers@byu.edu
+<span class="lb"><span data-l="en">Websites</span><span data-l="es" lang="es">Sitios web</span><span data-l="arn" lang="arn">Sitio web</span></span>
+<a href="https://www.researchgate.net/profile/Brandon-Rogers-6">ResearchGate</a><br>
+<a href="https://scholar.google.com/citations?user=s7lKejgAAAAJ&amp;hl=en">Google Scholar</a><br>
+<a href="https://brogers36.github.io/apps/"><span data-l="en">Mapudungun apps</span><span data-l="es" lang="es">Apps de mapudungun</span><span data-l="arn" lang="arn">Mapudungun pu app</span></a>
+</div>
+</aside>
+</div></section>
+</div>
+
+<!-- APPS -->
+<div class="view" id="v-apps" hidden>
+<section class="band apps"><div class="wrap">
+<h2><span data-l="en">Mapudungun apps</span><span data-l="es" lang="es">Apps de mapudungun</span><span data-l="arn" lang="arn">Mapudungun pu app</span></h2>
+<p class="lede"><span data-l="en">Free tools for learning and using Mapudungun, built from research tools trained on the AVENUE corpus together with established grammatical and lexical resources. Each one installs straight from the browser on a phone or computer, with no App Store or Google Play.</span><span data-l="es" lang="es">Herramientas gratuitas para aprender y usar el mapudungun, hechas con herramientas de investigación entrenadas en el corpus AVENUE junto con recursos gramaticales y léxicos establecidos. Cada una se instala directamente desde el navegador en el teléfono o el computador, sin App Store ni Google Play.</span><span data-l="arn" lang="arn">Tüfachi pu app ta kimal mapudungun ka dungual mapudungun mew. Kullingekelay turpu: ngelay anuncio, ngelay ngillan. Elkünungekey teléfono mew kam computador mew; duamngelay App Store kam Google Play.</span></p>
+<div class="hub">
+<img src="img/i_hub.png" alt="">
+<div class="t"><strong><span data-l="en">The app hub</span><span data-l="es" lang="es">El centro de apps</span><span data-l="arn" lang="arn">Kom pu app</span></strong><span class="s"><span data-l="en">All five apps in one place. Install the hub once and every app sits under one icon.</span><span data-l="es" lang="es">Las cinco apps en un solo lugar. Instala el centro una vez y todas quedan bajo un solo ícono.</span><span data-l="arn" lang="arn">Kom pu app müley kiñe ruka mew. Kiñe rupa elkünunge, fey kom pu app nieay kiñe icono.</span></span></div>
+<a class="btn gold" href="https://brogers36.github.io/apps/"><span data-l="en">Open the hub</span><span data-l="es" lang="es">Abrir el centro</span><span data-l="arn" lang="arn">Nülfinge</span></a>
+</div>
+<div class="jump">
+<a href="#app-kewun"><img src="img/i_rpg.png" alt="">Kewün Newen</a>
+<a href="#app-fillpule"><img src="img/i_game.png" alt="">Mapudungukeaiñ Fill Püle</a>
+<a href="#app-nemulkawe"><img src="img/i_dict.png" alt="">Tañi Nemülkawe</a>
+<a href="#app-verbos"><img src="img/i_verb.png" alt="">Verbos</a>
+<a href="#app-ruka"><img src="img/i_ruka.png" alt="">Ruka mew</a>
+</div>
+<article class="app wide" id="app-kewun">
+<div class="txt">
+<div class="hd"><img src="img/i_rpg.png" alt="" width="64" height="64"><div><div class="k"><span data-l="en">Role-playing game</span><span data-l="es" lang="es">Juego de rol</span><span data-l="arn" lang="arn">Awkantun (RPG)</span></div><h3>Kewün Newen</h3></div></div>
+<p class="gl"><span data-l="en">“Language is power”</span><span data-l="es" lang="es">«La lengua es poder»</span><span data-l="arn" lang="arn">Ti kewün ta newen</span></p>
+<p class="ll" data-l="en">A story-driven RPG in which the language is the main mechanic and the source of power. Silence and forgetting are spreading across Wallmapu; the player wakes the ngen and wins battles by building commands in Mapudungun.</p><p class="ll" data-l="es" lang="es">Un juego de rol con historia en que la lengua es la mecánica principal y la fuente de poder. El silencio y el olvido se extienden por Wallmapu; quien juega despierta a los ngen y gana las peleas armando órdenes en mapudungun.</p><p class="ll" data-l="arn" lang="arn">Ti kewün ta newen. Tüfachi awkantun mew trepelfimi pu ngen ka rupaymi Wallmapu mapudungun mew. Ti ngoyman amurpuley; dungun mew wewaymi pu wekufü.</p>
+<ul><li><span data-l="en">Five regions, from Lafkenche to Puelmapu, each with its own music, dungeons and bosses</span><span data-l="es" lang="es">Cinco regiones, de Lafkenche a Puelmapu, cada una con su música, mazmorras y jefes</span><span data-l="arn" lang="arn">Kechu mapu: Lafkenche, Nagche, Pewenche, Williche ka Puelmapu.</span></li><li><span data-l="en">Enemies and bosses from Mapuche oral tradition; word battles, konew and epew</span><span data-l="es" lang="es">Enemigos y jefes de la tradición oral mapuche; peleas con palabras, konew y epew</span><span data-l="arn" lang="arn">Pu wekufü, konew ka epew.</span></li><li><span data-l="en">Four playable heroes: Millaray, Llanka, Ayelen and Kallfürüngi</span><span data-l="es" lang="es">Cuatro personajes: Millaray, Llanka, Ayelen y Kallfürüngi</span><span data-l="arn" lang="arn">Meli wariache: Millaray, Llanka, Ayelen ka Kallfürüngi.</span></li><li><span data-l="en">Plays sideways on a phone with touch controls; Android APK available</span><span data-l="es" lang="es">Se juega con el teléfono de lado y controles táctiles; hay APK para Android</span><span data-l="arn" lang="arn">Teléfono mew ka computador mew; APK Android mew.</span></li></ul>
+<div class="act"><a class="btn teal" href="https://brogers36.github.io/Kewun-ni-Newen/www/"><span data-l="en">Play</span><span data-l="es" lang="es">Jugar</span><span data-l="arn" lang="arn">Awkantunge</span></a><a class="btn ghost" href="https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk"><span data-l="en">Android APK</span><span data-l="es" lang="es">APK para Android</span><span data-l="arn" lang="arn">APK Android</span></a></div>
+</div>
+<figure class="vid wide"><video controls muted playsinline preload="none" poster="v/kewun-newen.jpg" src="v/kewun-newen.mp4"></video>
+<figcaption><span data-l="en">Gameplay: the opening, the first lesson battle on the coast, three lof, and the Witranalwe boss fight (no sound).</span><span data-l="es" lang="es">Partida: la escena inicial, la primera pelea en la costa, tres lof y la pelea contra el Witranalwe (sin sonido).</span><span data-l="arn" lang="arn">Awkantun: wüne dungu, wüne awkan lafken mew, küla lof ka Witranalwe (ngelay awkiñ).</span></figcaption></figure>
+</article>
+<article class="app" id="app-fillpule">
+<div class="txt">
+<div class="hd"><img src="img/i_game.png" alt="" width="64" height="64"><div><div class="k"><span data-l="en">Learning game</span><span data-l="es" lang="es">Juego para aprender</span><span data-l="arn" lang="arn">Awkantun kimal</span></div><h3>Mapudungukeaiñ Fill Püle</h3></div></div>
+<p class="gl"><span data-l="en">“Let’s speak Mapudungun everywhere”</span><span data-l="es" lang="es">«Hablemos mapudungun en todas partes»</span><span data-l="arn" lang="arn">Mapudungukeaiñ fill püle</span></p>
+<p class="ll" data-l="en">A level-based game for learners, from Beginner to Kimche, with encouraging characters and praise in Mapudungun along the way.</p><p class="ll" data-l="es" lang="es">Un juego por niveles para aprender, de Principiante a Kimche, con personajes que animan y felicitan en mapudungun.</p><p class="ll" data-l="arn" lang="arn">Awkantun kimal mapudungun. Müley chillkatun, konew, palin ka epew. Ngülliw mew ngillaymi tami takun.</p>
+<ul><li><span data-l="en">Flashcards, then questions in both directions</span><span data-l="es" lang="es">Tarjetas de estudio y luego preguntas en ambas direcciones</span><span data-l="arn" lang="arn">Tarjeta ka ramtun.</span></li><li><span data-l="en">Readings, pronunciation, konew (riddles) and the verb template</span><span data-l="es" lang="es">Lecturas, pronunciación, konew (adivinanzas) y la plantilla verbal</span><span data-l="arn" lang="arn">Chillkatun ka konew.</span></li><li><span data-l="en">Ngülliw rewards for the vestuario; the lof, palin and epew at higher levels</span><span data-l="es" lang="es">Ngülliw para el vestuario; el lof, el palin y los epew en niveles más altos</span><span data-l="arn" lang="arn">Ngülliw, lof, palin ka epew.</span></li><li><span data-l="en">Works offline once opened</span><span data-l="es" lang="es">Funciona sin conexión una vez abierto</span><span data-l="arn" lang="arn">Internet mew duamngelay.</span></li></ul>
+<div class="act"><a class="btn teal" href="https://brogers36.github.io/Mapudungukeain/"><span data-l="en">Play</span><span data-l="es" lang="es">Jugar</span><span data-l="arn" lang="arn">Awkantunge</span></a></div>
+</div>
+<figure class="vid"><video controls muted playsinline preload="none" poster="v/fill-pule.jpg" src="v/fill-pule.mp4"></video>
+<figcaption><span data-l="en">A first level: study cards, then eight questions.</span><span data-l="es" lang="es">Un primer nivel: tarjetas de estudio y ocho preguntas.</span><span data-l="arn" lang="arn">Wüne trokiñ: tarjeta ka pura ramtun.</span></figcaption></figure>
+</article>
+<article class="app" id="app-nemulkawe">
+<div class="txt">
+<div class="hd"><img src="img/i_dict.png" alt="" width="64" height="64"><div><div class="k"><span data-l="en">Dictionary</span><span data-l="es" lang="es">Diccionario</span><span data-l="arn" lang="arn">Nemülkawe</span></div><h3>Tañi Nemülkawe</h3></div></div>
+<p class="gl"><span data-l="en">Miawülkeafiel ñi Kewün Fill Püle</span><span data-l="es" lang="es">Miawülkeafiel ñi Kewün Fill Püle</span><span data-l="arn" lang="arn">Miawülkeafiel ñi Kewün Fill Püle</span></p>
+<p class="ll" data-l="en">An interactive Mapudungun, Spanish and English dictionary with vocabulary games. Type any form: when a word is not in the dictionary, an automatic analyser breaks it into its parts.</p><p class="ll" data-l="es" lang="es">Un diccionario interactivo mapudungun, español e inglés con juegos de vocabulario. Escribe cualquier forma: si la palabra no está en el diccionario, un analizador automático la separa en sus partes.</p><p class="ll" data-l="arn" lang="arn">Kintunge kiñe nemül mapudungun, kastellano kam inglés mew. Ti analizador wülkey ti nemül ñi pu trokiñ.</p>
+<ul><li><span data-l="en">A reviewed core vocabulary plus the entries of Augusta’s 1916 dictionary</span><span data-l="es" lang="es">Un núcleo revisado más las entradas del diccionario de Augusta (1916)</span><span data-l="arn" lang="arn">Augusta (1916) ñi nemül.</span></li><li><span data-l="en">Search with Spanish or English glosses, one toggle</span><span data-l="es" lang="es">Búsqueda con glosas en español o inglés, con un solo botón</span><span data-l="arn" lang="arn">Kastellano kam inglés mew.</span></li><li><span data-l="en">Accepts all three grafemarios: Unificado, Azümchefe and Ragileo</span><span data-l="es" lang="es">Acepta los tres grafemarios: Unificado, Azümchefe y Ragileo</span><span data-l="arn" lang="arn">Küla grafemario: Unificado, Azümchefe ka Ragileo.</span></li><li><span data-l="en">Works offline once opened</span><span data-l="es" lang="es">Funciona sin conexión una vez abierto</span><span data-l="arn" lang="arn">Internet mew duamngelay.</span></li></ul>
+<div class="act"><a class="btn teal" href="https://brogers36.github.io/Mapudungukeain/diccionario/"><span data-l="en">Open</span><span data-l="es" lang="es">Abrir</span><span data-l="arn" lang="arn">Nülfinge</span></a></div>
+</div>
+<figure class="vid"><video controls muted playsinline preload="none" poster="v/nemulkawe.jpg" src="v/nemulkawe.mp4"></video>
+<figcaption><span data-l="en">Searching ruka, pifiñ and amulayay, then an English search and the games page.</span><span data-l="es" lang="es">Búsqueda de ruka, pifiñ y amulayay, una búsqueda en inglés y la página de juegos.</span><span data-l="arn" lang="arn">Kintun: ruka, pifiñ, amulayay.</span></figcaption></figure>
+</article>
+<article class="app" id="app-verbos">
+<div class="txt">
+<div class="hd"><img src="img/i_verb.png" alt="" width="64" height="64"><div><div class="k"><span data-l="en">Verb builder</span><span data-l="es" lang="es">Constructor de verbos</span><span data-l="arn" lang="arn">Dungun pepikawe</span></div><h3>Verbos</h3></div></div>
+<p class="gl"><span data-l="en">Build and conjugate Mapudungun verbs</span><span data-l="es" lang="es">Arma y conjuga verbos del mapudungun</span><span data-l="arn" lang="arn">Pepikaymi kiñe dungun</span></p>
+<p class="ll" data-l="en">Choose a root and build the verb piece by piece, or see its whole paradigm, with the source of every form shown.</p><p class="ll" data-l="es" lang="es">Elige una raíz y arma el verbo pieza por pieza, o mira el paradigma completo, con la fuente de cada forma.</p><p class="ll" data-l="arn" lang="arn">Pepikaymi kiñe dungun trokiñ trokiñ, ka peaymi fillke nemül chew ñi tuwün.</p>
+<ul><li><span data-l="en">Transitive endings from published agent–patient charts, checked against Smeets’s grammar</span><span data-l="es" lang="es">Terminaciones transitivas según cuadros publicados de agente y paciente, cotejadas con la gramática de Smeets</span><span data-l="arn" lang="arn">Becker Peña ka Smeets.</span></li><li><span data-l="en">Where sources disagree, both forms are shown with their sources</span><span data-l="es" lang="es">Cuando las fuentes no coinciden, se muestran ambas formas con su fuente</span><span data-l="arn" lang="arn">Epu nemül, epu fuente.</span></li><li><span data-l="en">Counts from the AVENUE corpus for every form</span><span data-l="es" lang="es">Frecuencias del corpus AVENUE para cada forma</span><span data-l="arn" lang="arn">AVENUE corpus.</span></li></ul>
+<div class="act"><a class="btn teal" href="https://brogers36.github.io/Mapudungukeain/verbos/"><span data-l="en">Open</span><span data-l="es" lang="es">Abrir</span><span data-l="arn" lang="arn">Nülfinge</span></a></div>
+</div>
+<figure class="vid"><video controls muted playsinline preload="none" poster="v/verbos.jpg" src="v/verbos.mp4"></video>
+<figcaption><span data-l="en">Building pe- ‘see’: pefiñ, then pekefiñ with -ke-, then the negative pekelafiñ.</span><span data-l="es" lang="es">Armando pe- ‘ver’: pefiñ, luego pekefiñ con -ke- y la negación pekelafiñ.</span><span data-l="arn" lang="arn">Pe-: pefiñ, pekefiñ, pekelafiñ.</span></figcaption></figure>
+</article>
+<article class="app" id="app-ruka">
+<div class="txt">
+<div class="hd"><img src="img/i_ruka.png" alt="" width="64" height="64"><div><div class="k"><span data-l="en">At home</span><span data-l="es" lang="es">En casa</span><span data-l="arn" lang="arn">Ruka mew</span></div><h3>Ruka mew</h3></div></div>
+<p class="gl"><span data-l="en">Mapudungun at home</span><span data-l="es" lang="es">Mapudungun en casa</span><span data-l="arn" lang="arn">Mapudungun ruka mew</span></p>
+<p class="ll" data-l="en">Short Mapudungun phrases for everyday family life, for parents and children bringing the language into the home.</p><p class="ll" data-l="es" lang="es">Frases cortas en mapudungun para la vida diaria en familia, para madres, padres e hijos que llevan la lengua a la casa.</p><p class="ll" data-l="arn" lang="arn">Pichike dungu ruka mew, pichikeche ka reñma engu dungual.</p>
+<ul><li><span data-l="en">Phrases grouped by daily routine: morning, meals, play, bedtime</span><span data-l="es" lang="es">Frases agrupadas por la rutina diaria: la mañana, la comida, el juego, la noche</span><span data-l="arn" lang="arn">Puliwen, iyael, awkantun, pun.</span></li><li><span data-l="en">Switch between the three grafemarios</span><span data-l="es" lang="es">Cambia entre los tres grafemarios</span><span data-l="arn" lang="arn">Küla grafemario.</span></li><li><span data-l="en">A practice mode to learn phrases by heart</span><span data-l="es" lang="es">Un modo de práctica para aprender las frases</span><span data-l="arn" lang="arn">Kimal pu dungu.</span></li></ul>
+<div class="act"><a class="btn teal" href="https://brogers36.github.io/Mapudungukeain/ruka/"><span data-l="en">Open</span><span data-l="es" lang="es">Abrir</span><span data-l="arn" lang="arn">Nülfinge</span></a></div>
+</div>
+<figure class="vid"><video controls muted playsinline preload="none" poster="v/ruka-mew.jpg" src="v/ruka-mew.mp4"></video>
+<figcaption><span data-l="en">Changing grafemario, browsing phrases, and practising.</span><span data-l="es" lang="es">Cambio de grafemario, frases y práctica.</span><span data-l="arn" lang="arn">Grafemario, dungu ka chillkatun.</span></figcaption></figure>
+</article>
+<p class="note"><span data-l="en">All of these apps are free and always will be, with no ads and no purchases. They work on iPhone, Android and computers, and almost all keep working offline once opened.</span><span data-l="es" lang="es">Todas estas apps son gratuitas y siempre lo serán, sin anuncios ni compras. Funcionan en iPhone, Android y computadores, y casi todas siguen funcionando sin conexión una vez abiertas.</span><span data-l="arn" lang="arn">Kullingekelay turpu tüfachi pu app: ngelay anuncio, ngelay ngillan. iPhone, Android ka computador mew.</span></p>
+</div></section>
+</div>
+
+<!-- RESEARCH -->
+<div class="view" id="v-research" hidden>
+<div class="banner" style="background-image:url('img/research.jpg')" role="img" aria-label="Spectrogram"></div>
+<section class="band"><div class="wrap">
+<h2><span data-l="en">Research</span><span data-l="es" lang="es">Investigación</span><span data-l="arn" lang="arn">Inarumen</span></h2>
+<h3 style="margin-top:0"><span data-l="en">Current research interests</span><span data-l="es" lang="es">Intereses de investigación</span><span data-l="arn" lang="arn">Tañi inarumen küdaw fewla</span></h3>
+<p class="ll" data-l="en">My research investigates prosodic variation in Chilean Spanish with respect to prosodic phrasing and speech rhythm: sociophonetic variation in Chile and Perú: and how contact between languages in Chile (Spanish and Mapudungun) and Miami (Spanish and English) influences prosody and language-specific sound systems.</p>
+<p class="ll" data-l="es" lang="es">Mis investigaciones abarcan los siguientes temas: la variación prosódica en el español de Chile respecto al fraseo prosódico y el rítmo del habla; la variación sociofonética en Chile y Perú; y cómo el contacto lingüístico entre el español y el mapudungun en Chile y el inglés y el español en Miami ha influído en la prosodia y la fonética de estas respectivas comunidades lingüísticas.</p>
+<p class="ll" data-l="arn" lang="arn">Tañi inarumen küdaw: chumngechi kakelen ti prosodia (wünülün ka ritmo) Chilemapu kastellano mew; chumngechi kakelen awkiñ dungu Chilemapu ka Perumapu mew; ka chumngechi trawülechi kewün (kastellano ka mapudungun Chilemapu mew, kastellano ka inglés Miami mew) kakünuy ti prosodia ka ti awkiñ dungu.</p>
+<h3><span data-l="en">Dissertation</span><span data-l="es" lang="es">Tesis doctoral</span><span data-l="arn" lang="arn">Tesis doctoral</span></h3>
+<div class="diss"><p><em>When Theory and Reality Collide: Exploring Chilean Intonational Plateaus</em></p><p class="small"><span data-l="en">Advisor</span><span data-l="es" lang="es">Asesor</span><span data-l="arn" lang="arn">Asesor</span>: Timothy L. Face · <span data-l="en">Committee</span><span data-l="es" lang="es">Comité</span><span data-l="arn" lang="arn">Comité</span>: Carol A. Klee, Rajiv G. Rao, Francisco Ocampo</p></div>
+<h3><span data-l="en">Publications</span><span data-l="es" lang="es">Publicaciones</span><span data-l="arn" lang="arn">Tañi pu wirin</span></h3>
+<details open><summary><span data-l="en">Peer-reviewed articles</span><span data-l="es" lang="es">Artículos con arbitraje</span><span data-l="arn" lang="arn">Pu artículo</span> <span class="c">12</span></summary><ol class="pubs">
+<li><span class="me">Rogers, B. M. A.</span>, &amp; Face, T. L. (2024). Chilean Spanish intonational plateaus and their pragmatic functions: A case of contact with Mapudungun. <em>Languages, 9</em>(7), 246. <a href="https://doi.org/10.3390/languages9070246">https://doi.org/10.3390/languages9070246</a></li>
+<li>Mena, Daniela; Figueroa, Mauricio; Salamanca, Gastón; <span class="me">Rogers, Brandon M. A.</span> (2024). <em>Evidencia acústica y estadística de solo un alófono para la sexta vocal del mapudungun hablado en Alto Biobío</em>. Onomazein.</li>
+<li><span class="me">Rogers, B. M. A.</span>, &amp; Bolyanatz, M. (2023). <em>El debilitamiento de /s/ codal en Santiago y Concepción, Chile</em>. Boletín de Filología, 57(2), 367–398.</li>
+<li><span class="me">Rogers, Brandon M. A.</span> (2020). <em>La transferencia pragmática a través del contacto lingüístico: las mesetas entonativas del castellano chileno y el mapudungun como mecanismo de extensión de foco</em>. Boletín de Filología, LV(1), 77–114.</li>
+<li><span class="me">Rogers, Brandon M. A.</span> (2020). <em>The state of Spanish /s/ variation in Concepción, Chile: Linguistic and social trends</em>. Open Linguistics, 6(1), 132–153.</li>
+<li>Mena, D., Figueroa, M., <span class="me">Rogers, Brandon M. A.</span>, &amp; Salamanca, G. (2019). <em>Losing one allophone at a time: An acoustic and statistical study on Mapudungun’s sixth vowel</em>. In S. Calhoun, P. Escudero, M. Tabain &amp; P. Warren (Eds.), Proceedings of the 19th International Congress of Phonetic Sciences, Melbourne, Australia 2019 (pp. 1426–1430). Canberra: Australasian Speech Science and Technology Association.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Mirisis, Christina S. (2018). <em>Voiceless stop lenition as linguistic and social phenomena in Concepción, Chile</em>. Borealis: An International Journal of Hispanic Linguistics, 7(2), 187–215.</li>
+<li>Klee, Carol A., <span class="me">Rogers, Brandon M. A.</span>, Dietz, Lindsey, &amp; Caravedo, Rocío (2018). <em>Measuring /s/ variation among younger generations in a migrant settlement in Lima, Peru</em>. Studies in Hispanic and Lusophone Linguistics, 11(1), 29–57.</li>
+<li><span class="me">Rogers, Brandon M. A.</span> (2016). <em>The influence of linguistic and social variables in the spirantization of intervocalic /b,d,g/ in Concepción, Chile</em>. Studies in Hispanic and Lusophone Linguistics, 9(1), 207–237.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Alvord, Scott M. (2014). <em>The gradience of spirantization: Factors affecting L2 production of intervocalic Spanish [β̞, ð̞, ɣ̞]</em>. Spanish in Context, 11(3), 402–424.</li>
+<li>Alvord, Scott M., &amp; <span class="me">Rogers, Brandon M. A.</span> (2014). <em>Miami-Cuban Spanish vowels in contact</em>. Sociolinguistic Studies, 8(1), 140–170.</li>
+<li><span class="me">Rogers, Brandon M. A.</span> (2013). <em>The extent of tonal events: Intonational hat patterns in Chilean Spanish</em>. Estudios de Fonética Experimental, 22, 171–192.</li>
+</ol></details><details><summary><span data-l="en">Book chapters</span><span data-l="es" lang="es">Capítulos de libro</span><span data-l="arn" lang="arn">Pu capítulo</span> <span class="c">9</span></summary><ol class="pubs">
+<li>Klee, Carol A., <span class="me">Brandon M. A. Rogers</span>, Mónica de la Fuente Iglesias, &amp; James Ramsburg (2022). <em>Intervocalic /s/ voicing in the Andean Spanish of Southern Peru</em>. In Mark Waltermire &amp; Kate Bove (Eds.), Mutual Influence in Situations of Spanish Language Contact. New York: Routledge.</li>
+<li>Figueroa, Mauricio; <span class="me">Rogers, Brandon M. A.</span>; &amp; Fuentes, Darío (2021). <em>Evidence of dialectal divergence in the Chilean Spanish vowel system</em>. In Brandon M. A. Rogers &amp; Mauricio Figueroa (Eds.), Chilean Spanish Linguistics: Studies on variation, innovation, contact, and identity (pp. 193–226). Wilmington: Vernon Press.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>; Rao, Rajiv G.; &amp; Burner, Matthew (2020). <em>Exploring extended focus and meaning in Chilean Spanish intonational plateau contours</em>. In Juan J. Colomina-Almiñana &amp; Sandro Sessarego (Eds.), Language Patterns in Spanish and Beyond. New York: Routledge.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, Scott M. Alvord, &amp; Doug Porter (2020). <em>The effect of study, dialect, and extended time abroad on the L2 acquisition of Spanish speech rhythm: Results and methodological concerns</em>. In Scott M. Alvord &amp; Greg Thompson (Eds.), Spanish in the US: Attitudes and variation (pp. 111–136). New York: Routledge.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Klee, Carol A. (2020). <em>Social change and /s/ variation in Concepción, Chile and Lima, Peru: The role of dialect and sociolectal contact</em>. In Luis Ortiz, Rosa E. Guzzardo Tamargo, &amp; Melvin González-Rivera (Eds.), Hispanic Contact Linguistics: Theoretical, Methodological, and Empirical Perspectives (pp. 85–114). Philadelphia: John Benjamins.</li>
+<li><span class="me">Rogers, Brandon M. A.</span> (2020). <em>Exploring focus extension in Mapudungun and Chilean Spanish intonational plateau patterns: The case for pragmatic transfer through language contact</em>. In Rajiv G. Rao (Ed.), Spanish phonetics and phonology in contact: Studies from Africa, the Americas, and Spain (pp. 294–323). Philadelphia: John Benjamins.</li>
+<li>Bolyanatz, Mariška A., &amp; <span class="me">Rogers, Brandon M. A.</span> (2019). <em>Social evaluation of intervocalic /k/ in Chilean Spanish</em>. In Whitney Chappell (Ed.), Recent Advances in the Study of Spanish Sociophonetic Perception (pp. 211–238). Philadelphia: John Benjamins.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Alvord, Scott M. (2019). <em>Laterals in language contact: Miami-Cuban Spanish and English /l/</em>. In Wilfredo Martínez &amp; Melvin González-Rivera (Eds.), Dialects from Tropical Islands: Research on Caribbean Spanish in the United States (pp. 54–70). New York: Routledge.</li>
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Alvord, Scott M. (2018). <em>Miami Cuban vowels</em>. In Alejandro Cuza (Ed.), Cuban Spanish Dialectology: Variation, Contact and Change (pp. 3–21). Washington, D.C.: Georgetown University Press.</li>
+</ol></details><details><summary><span data-l="en">Edited volume</span><span data-l="es" lang="es">Volumen editado</span><span data-l="arn" lang="arn">Libro editado</span> <span class="c">1</span></summary><ol class="pubs">
+<li><span class="me">Rogers, Brandon M. A.</span>, &amp; Figueroa, Mauricio (Eds.) (2021). <em>Chilean Spanish Linguistics: Studies on variation, innovation, contact, and identity</em>. Wilmington: Vernon Press.</li>
+</ol></details><details><summary><span data-l="en">Manuscripts under review and in preparation</span><span data-l="es" lang="es">Manuscritos en revisión y en preparación</span><span data-l="arn" lang="arn">Pu manuscrito</span> <span class="c">8</span></summary><ol class="pubs">
+<li><em>Linguistic and extralinguistic factors that condition /s/ variation in Lima, Peru: Migration and language change</em>. Co-authored with Carol A. Klee, to be submitted to Spanish in Context.</li>
+<li><em>Socioprosodic variation in Concepción, Chile: Speech rhythm</em>. Single-authored, in preparation.</li>
+<li><em>Intervocalic /d/ spirantization in Peruvian Spanish</em>. Co-authored, in preparation.</li>
+<li><em>Mapudungun speech rhythm</em>. Single-authored, in preparation.</li>
+<li><em>Chilean Spanish speech rhythm: Observations and methodological challenges</em>. Single-authored, in preparation.</li>
+<li><em>Speakers’ perceptions of extended focus: Chilean Spanish intonational plateaus</em>. Co-authored, in preparation.</li>
+<li><em>Comparative vowel spaces of three varieties of Mapudungun</em>. Single-authored, in preparation.</li>
+<li><em>A comparative study of Mapudungun and K’iche’ codeswitching</em>. Co-authored, in preparation.</li>
+</ol></details>
+<h3><span data-l="en">Presentations</span><span data-l="es" lang="es">Presentaciones</span><span data-l="arn" lang="arn">Dungun</span></h3>
+<details><summary><span data-l="en">Conference presentations</span><span data-l="es" lang="es">Presentaciones en congresos</span><span data-l="arn" lang="arn">Pu trawün mew dungun</span> <span class="c">35</span></summary><ol class="pubs">
+<li><em>The influence of linguistic and social factors in the spirantization of intervocalic /d/ in Peruvian Spanish</em>. With Carol A. Klee, Christina Mirisis, and James Ramsburg. Hispanic Linguistics Symposium, Provo, UT, October 12–14, 2023.</li>
+<li><em>Pragmatics bridging typological gaps: The case for pragmatic transfer of extended focus from Mapudungun into Chilean Spanish</em>. With Timothy L. Face. Hispanic Linguistics Symposium, Provo, UT, October 12–14, 2023.</li>
+<li><em>Need for Spanish Language and Hispanic Culture for Health Professionals Curriculum</em>. Poster with Kyle E. McDaniel, Adrian Billings, Linley Melhem, and Carmen Pereira. 1st Annual West Texas Health Disparities Research Symposium, Lubbock, TX, April 27–28, 2024.</li>
+<li><em>El debilitamiento de /s/ codal en Santiago y Concepción, Chile</em>. With Mariška Bolyanatz. Hispanic Linguistics Symposium (online), November 3–5, 2022.</li>
+<li><em>Evidence of dialectal divergence in the Chilean Spanish vowel system</em>. With Mauricio Figueroa and Darío Fuentes. 49th Annual Meeting of the Linguistic Association of the Southwest (virtual), September 24–26, 2020.</li>
+<li><em>The state of Spanish /s/ in Concepción, Chile: Linguistic and social trends</em>. Hispanic Linguistics Symposium, El Paso, TX, October 24–26, 2019.</li>
+<li><em>The state of Spanish /s/ in Concepción, Chile: Linguistic and social trends</em>. Poster with Rajiv G. Rao. New Ways of Analyzing Variation 48, Eugene, OR, October 10–12, 2019.</li>
+<li><em>Losing one allophone at a time: An acoustic and statistical study on Mapudungun’s sixth vowel</em>. With Daniela Mena and Mauricio Figueroa. 19th International Congress of Phonetic Sciences (ICPhS), Melbourne, Australia, August 4–7, 2019.</li>
+<li><em>Focus extension in Mapudungun and Chilean Spanish intonational plateaus: The case for pragmatic transfer through language contact</em>. Symposium on Indigenous Languages and Cultures of Latin America, Columbus, OH, October 2018.</li>
+<li><em>Biological codes and extended focus: Examining speaker-driven and pragmatically-based analyses of Chilean Spanish intonational plateau contours</em>. With Rajiv G. Rao and Matthew Burner. Hispanic Linguistics Symposium, Austin, TX, October 25–27, 2018.</li>
+<li><em>Social change and /s/ variation in Concepción, Chile and Lima, Peru: The role of dialect and sociolectal contact</em>. With Carol A. Klee. New Ways of Analyzing Variation 47, New York, NY, October 18–21, 2018.</li>
+<li><em>Stop reduction as a social phenomenon and potential motivator of sound change in Concepción, Chile</em>. 9th International Workshop on Spanish Sociolinguistics, Queens, NY, April 4–7, 2018.</li>
+<li><em>Linguistic and extralinguistic factors that condition /s/ variation in Lima, Peru: Migration and language change</em>. With Carol A. Klee. 9th International Workshop on Spanish Sociolinguistics, Queens, NY, April 4–7, 2018.</li>
+<li><em>The effect of level of instruction, dialect, and extended time abroad on the L2 acquisition of Spanish speech rhythm: Results and methodological concerns</em>. With Scott M. Alvord and Doug Porter. Current Approaches to Spanish and Portuguese Second Language Phonology (10th anniversary), Bloomington, IN, February 23–24, 2018.</li>
+<li><em>An acoustic analysis of L2 acquisition of Portuguese word-final “am” and “ão”: Speech type and learner progress in apparent time</em>. With Ana Anderson. Current Approaches to Spanish and Portuguese Second Language Phonology (10th anniversary), Bloomington, IN, February 23–24, 2018.</li>
+<li><em>Exploring intonational plateau patterns in Chilean Spanish and Mapudungun: The case for possible contact-induced origins</em>. 26th Conference on Spanish in the United States and 11th Conference on Spanish in Contact with Other Languages, Provo, UT, April 6–8, 2017.</li>
+<li><em>L2 Spanish rhythm: The effect of study and time abroad on the acquisition of Spanish speech rhythm</em>. With Douglas Porter and Scott M. Alvord. 26th Conference on Spanish in the United States and 11th Conference on Spanish in Contact with Other Languages, Provo, UT, April 6–8, 2017.</li>
+<li><em>Voiceless stop lenition and reduction as social phenomena in Concepción, Chile</em>. With Christina Mirisis. 8th International Workshop on Spanish Sociolinguistics, Río Piedras, Puerto Rico, April 13–16, 2016.</li>
+<li><em>A new statistical approach to /s/ variation: Migrant neighborhoods in Lima, Peru</em>. With Carol A. Klee, Lindsey R. Dietz, and Rocío Caravedo. 8th International Workshop on Spanish Sociolinguistics, Río Piedras, Puerto Rico, April 13–16, 2016.</li>
+<li><em>Age, gender, and sociophonetic variation of intervocalic /b,d,g/ in Concepción, Chile</em>. (Up)rooted &amp; (Un)moored: 2nd Annual Graduate Student Conference, University of Minnesota Department of Spanish and Portuguese Studies, Minneapolis, MN, April 10–11, 2015.</li>
+<li><em>Quantifying L2 Spanish-speaker production and acquisition of Portuguese word-final “-am” and “-ão”: An instrumental approach</em>. With Ana Anderson. (Up)rooted &amp; (Un)moored, Minneapolis, MN, April 10–11, 2015.</li>
+<li><em>Phonological stability and identity amidst intense language contact: Miami-Cuban laterals</em>. With Scott M. Alvord. 25th Conference on Spanish in the United States and 10th Spanish in Contact with Other Languages, New York, NY, March 26–29, 2015.</li>
+<li><em>Spirantization and compensatory occlusion of voiced stops following elided /s/ in Concepción, Chile</em>. Hispanic Linguistics Symposium, West Lafayette, IN, November 13–16, 2014.</li>
+<li><em>Social variables and their relationship to spirantization of intervocalic [β̞, ð̞, ɣ̞] in Concepción, Chile: A sociophonetic instrumental approach</em>. 19th Mid-Continental Phonetics and Phonology Conference, Madison, WI, September 12–14, 2014.</li>
+<li><em>Liquids in language contact: Miami-Cuban Spanish and English /l/</em>. With Scott M. Alvord. Laboratory Approaches to Romance Phonology 7, Aix-en-Provence, France, September 3–5, 2014.</li>
+<li><em>Social and linguistic factors contributing to /s/ elision in Concepción, Chile</em>. Power, Prestige, and Periphery: University of Minnesota Graduate Conference, Minneapolis, MN, April 11–12, 2014.</li>
+<li><em>Dialect convergence and /s/ variation in migrant neighborhoods in Lima, Peru</em>. With Carol A. Klee and Rocío Caravedo. 7th International Workshop on Spanish Sociolinguistics, Madison, WI, April 3–5, 2014.</li>
+<li><em>La variante /s/ final más /n/ intrusa en el español de Guatemala</em>. With Luz M. Hernández. 7th International Workshop on Spanish Sociolinguistics, Madison, WI, April 3–5, 2014.</li>
+<li><em>The extent of tonal events: Intonational plateau patterns in Chilean Spanish</em>. XXIX Biennial Louisiana Conference on Hispanic Languages and Literatures, Baton Rouge, LA, February 27–March 1, 2014.</li>
+<li><em>Factors affecting the Miami-Cuban Spanish and English vowel systems</em>. With Scott M. Alvord. 24th Conference on Spanish in the United States and 9th Conference on Spanish in Contact with Other Languages, McAllen, TX, March 6–9, 2013.</li>
+<li><em>Frequency effects on Miami-Cuban vowel production</em>. With Scott M. Alvord. Linguistic Symposium on Romance Languages, Cedar City, UT, April 20–22, 2012.</li>
+<li><em>Factors influencing the acquisition of Spanish rhotics</em>. Colloquium with Ixchel Zarco (first author), Scott M. Alvord, Rob Martinsen, and Joshua Tanner. American Association of Applied Linguistics Conference, Boston, MA, March 24–27, 2012.</li>
+<li><em>Factors influencing the acquisition of pronunciation: Culture, motivation, and level of instruction</em>. Colloquium with Joshua Tanner (first author), Scott M. Alvord, Rob Martinsen, and Ixchel Zarco. American Association of Applied Linguistics Conference, Boston, MA, March 24–27, 2012.</li>
+<li><em>Spirantization of L2 Spanish /b,d,g/: Factors influencing a gradient phenomenon</em>. Current Approaches to Spanish and Portuguese Second Language Phonology Conference, Columbia, SC, February 16–19, 2012.</li>
+<li><em>Vowel quality and language contact in Miami-Cuban Spanish</em>. With Scott M. Alvord. Hispanic Linguistics Symposium, Athens, GA, October 6–9, 2011.</li>
+</ol></details><details><summary><span data-l="en">Invited presentations</span><span data-l="es" lang="es">Presentaciones por invitación</span><span data-l="arn" lang="arn">Mangelngechi dungun</span> <span class="c">3</span></summary><ol class="pubs">
+<li><em>La transferencia pragmática a través del contacto lingüístico: las mesetas entonativas del castellano chileno y el mapudungun como mecanismo de extensión de foco</em>. Universidad de Concepción (UDEC), Concepción, Chile, January 15, 2020.</li>
+<li><em>La lenición de las oclusivas sordas /ptk/ como fenómeno sociofonético en el castellano hablado en Concepción, Chile: Métodos e implicaciones</em>. Universidad de Concepción (UDEC), Concepción, Chile, August 9, 2017. Video: <a href="https://www.youtube.com/watch?v=uw1plW_RS-4&amp;t=465s">part 1</a>, <a href="https://www.youtube.com/watch?v=a78JvAdCIqQ&amp;t=3s">part 2</a>.</li>
+<li><em>Preguntar, cuestionar e investigar: Confirmaciones y novedades del trabajo de campo</em>. Universidad de la Frontera (UFRO), Temuco, Chile, August 2, 2013.</li>
+</ol></details>
+<p class="fn"><span data-l="en">Titles and citations are given in the language of publication.</span><span data-l="es" lang="es">Los títulos y las referencias aparecen en el idioma de publicación.</span><span data-l="arn" lang="arn">Los títulos y las referencias aparecen en el idioma de publicación.</span></p>
+</div></section>
+</div>
+
+<!-- TEACHING -->
+<div class="view" id="v-teaching" hidden>
+<div class="banner" style="background-image:url('img/teaching.jpg')" role="img" aria-label=""></div>
+<section class="band soft"><div class="wrap">
+<h2><span data-l="en">Teaching</span><span data-l="es" lang="es">Docencia</span><span data-l="arn" lang="arn">Kimeltun</span></h2>
+<div class="courses">
+<div class="course"><h3>Brigham Young University</h3><div class="yr"><span data-l="en">2024–present</span><span data-l="es" lang="es">2024–presente</span><span data-l="arn" lang="arn">2024–presente</span></div><ul>
+<li>Spanish 105, University Spanish 1</li><li>Spanish 102, Foundational Spanish 2</li><li>Spanish 101, Foundational Spanish 1</li><li>Spanish 321, Language, Literature, and Culture</li><li>Spanish 325, Survey of Hispanic Linguistics</li></ul></div>
+<div class="course"><h3>Texas Tech University</h3><div class="yr">2020–2024</div><ul>
+<li>Spanish 4377, Language Contact in the Spanish-speaking World</li><li>CMLL Certificate, Translation and Interpretation</li><li>CMLL 3303, Introduction to Translation and Interpretation</li><li>Spanish 5385, Spanish in Contact with Other Languages</li><li>Spanish 3308, How the Spanish Language Works: An Intro to Hispanic Linguistics</li><li>Spanish 4309, Special Topics: Spanish Translation and Interpretation</li><li>Spanish 3305, Intermediate Grammar</li><li>Spanish 5385, Translation Theory and Practice</li><li>Spanish 2302, Spanish II</li></ul></div>
+<div class="course"><h3>Ball State University</h3><div class="yr">2016–2020</div><ul>
+<li>SP 404, Spanish in Contact with Other Languages</li><li>SP 340, Introduction to Hispanic Linguistics</li><li>SP 338, Spanish for the Professions: Medical Spanish and Interpretation</li><li>SP 337, Spanish Phonetics</li><li>SP 301, Conversation and Composition</li><li>SP 202, Intermediate Spanish 2</li><li>SP 201, Intermediate Spanish 1</li><li>SP 101, Beginner Spanish 1</li></ul></div>
+<div class="course"><h3>University of Minnesota</h3><div class="yr">2012–2016</div><ul>
+<li>SPAN 3107W, Introduction to Hispanic Linguistics</li><li>SPAN 3015, Spanish Composition and Communication</li><li>SPAN 1004, 4th Semester Spanish</li><li>SPAN 1022, Alternate 2nd Semester Spanish</li></ul></div>
+</div>
+
+<p class="fn"><span data-l="en">Course titles are given as listed by each university.</span><span data-l="es" lang="es">Los nombres de los cursos aparecen tal como los lista cada universidad.</span><span data-l="arn" lang="arn">Los nombres de los cursos aparecen tal como los lista cada universidad.</span></p>
+</div></section>
+</div>
+
+<!-- CV -->
+<div class="view" id="v-cv" hidden>
+<div class="banner" style="background-image:url('img/cv.jpg')" role="img" aria-label=""></div>
+<section class="band"><div class="wrap">
+<h2>CV</h2>
+<p class="lede"><span data-l="en">Publications and presentations are listed under Research.</span><span data-l="es" lang="es">Las publicaciones y presentaciones están en Investigación.</span><span data-l="arn" lang="arn">Tañi pu wirin ka dungun: Inarumen mew.</span></p>
+<h3 style="margin-top:0"><span data-l="en">Education</span><span data-l="es" lang="es">Formación</span><span data-l="arn" lang="arn">Tañi chillkatun</span></h3>
+<dl class="tl"><dt>2012–2016</dt><dd><strong><span data-l="en">Ph.D. in Hispanic Linguistics</span><span data-l="es" lang="es">Doctorado en lingüística hispánica</span><span data-l="arn" lang="arn">Doctorado en lingüística hispánica</span></strong>, <span data-l="en">May 2016</span><span data-l="es" lang="es">mayo de 2016</span><span data-l="arn" lang="arn">mayo de 2016</span>. The University of Minnesota, Minneapolis, MN.<br><span class="small"><span data-l="en">Dissertation</span><span data-l="es" lang="es">Tesis doctoral</span><span data-l="arn" lang="arn">Tesis doctoral</span>: “When Theory and Reality Collide: Exploring Chilean Spanish Intonational Plateaus.” <span data-l="en">Committee</span><span data-l="es" lang="es">Comité</span><span data-l="arn" lang="arn">Comité</span>: Timothy L. Face (<span data-l="en">adviser</span><span data-l="es" lang="es">asesor</span><span data-l="arn" lang="arn">asesor</span>), Carol A. Klee, Rajiv G. Rao, Francisco Ocampo</span></dd><dt>2010–2012</dt><dd><strong><span data-l="en">M.A. in Hispanic Linguistics</span><span data-l="es" lang="es">Maestría en lingüística hispánica</span><span data-l="arn" lang="arn">Maestría en lingüística hispánica</span></strong>, <span data-l="en">April 2012</span><span data-l="es" lang="es">abril de 2012</span><span data-l="arn" lang="arn">abril de 2012</span>. Brigham Young University, Provo, UT.<br><span class="small"><span data-l="en">Thesis</span><span data-l="es" lang="es">Tesis</span><span data-l="arn" lang="arn">Tesis</span>: Vowel Quality and Language Contact in Miami-Cuban Spanish. <span data-l="en">Committee</span><span data-l="es" lang="es">Comité</span><span data-l="arn" lang="arn">Comité</span>: Scott M. Alvord (<span data-l="en">adviser</span><span data-l="es" lang="es">asesor</span><span data-l="arn" lang="arn">asesor</span>), Willis Fails, Rob Smead</span></dd><dt>2005–2010</dt><dd><strong><span data-l="en">B.A. in Spanish Translation and Interpretation</span><span data-l="es" lang="es">Licenciatura en traducción e interpretación del español</span><span data-l="arn" lang="arn">Licenciatura en traducción e interpretación del español</span></strong>, <span data-l="en">April 2010</span><span data-l="es" lang="es">abril de 2010</span><span data-l="arn" lang="arn">abril de 2010</span>. Brigham Young University, Provo, UT.</dd></dl>
+<h3><span data-l="en">Relevant work history</span><span data-l="es" lang="es">Experiencia laboral</span><span data-l="arn" lang="arn">Tañi küdaw</span></h3>
+<dl class="tl"><dt><span data-l="en">2024–present</span><span data-l="es" lang="es">2024–presente</span><span data-l="arn" lang="arn">2024–presente</span></dt><dd><span data-l="en">Assistant Professor of Hispanic Linguistics, Brigham Young University</span><span data-l="es" lang="es">Profesor asistente de lingüística hispánica, Brigham Young University</span><span data-l="arn" lang="arn">Profesor asistente de lingüística hispánica, Brigham Young University</span></dd><dt><span data-l="en">2020–2024</span><span data-l="es" lang="es">2020–2024</span><span data-l="arn" lang="arn">2020–2024</span></dt><dd><span data-l="en">Assistant Professor of Spanish, Texas Tech University</span><span data-l="es" lang="es">Profesor asistente de español, Texas Tech University</span><span data-l="arn" lang="arn">Profesor asistente de español, Texas Tech University</span></dd><dt><span data-l="en">2016–2020</span><span data-l="es" lang="es">2016–2020</span><span data-l="arn" lang="arn">2016–2020</span></dt><dd><span data-l="en">Assistant Professor of Spanish, Ball State University</span><span data-l="es" lang="es">Profesor asistente de español, Ball State University</span><span data-l="arn" lang="arn">Profesor asistente de español, Ball State University</span></dd><dt><span data-l="en">2018–2020</span><span data-l="es" lang="es">2018–2020</span><span data-l="arn" lang="arn">2018–2020</span></dt><dd><span data-l="en">Spanish-language medical interpreter in Indiana, Luna Language Services</span><span data-l="es" lang="es">Intérprete médico de español en Indiana, Luna Language Services</span><span data-l="arn" lang="arn">Intérprete médico de español en Indiana, Luna Language Services</span></dd><dt><span data-l="en">2012–2016</span><span data-l="es" lang="es">2012–2016</span><span data-l="arn" lang="arn">2012–2016</span></dt><dd><span data-l="en">Graduate Spanish instructor, University of Minnesota</span><span data-l="es" lang="es">Instructor de español (posgrado), University of Minnesota</span><span data-l="arn" lang="arn">Instructor de español (posgrado), University of Minnesota</span></dd><dt><span data-l="en">2009–2012</span><span data-l="es" lang="es">2009–2012</span><span data-l="arn" lang="arn">2009–2012</span></dt><dd><span data-l="en">Supervising Linguistic Editor, Vox Frontera Inc. Acoustic analysis of continuous speech for automatic speech recognition development.</span><span data-l="es" lang="es">Editor lingüístico supervisor, Vox Frontera Inc. Análisis acústico del habla continua para el desarrollo de reconocimiento automático del habla.</span><span data-l="arn" lang="arn">Editor lingüístico supervisor, Vox Frontera Inc. Análisis acústico del habla continua para el desarrollo de reconocimiento automático del habla.</span></dd><dt><span data-l="en">2010–2012</span><span data-l="es" lang="es">2010–2012</span><span data-l="arn" lang="arn">2010–2012</span></dt><dd><span data-l="en">Graduate Spanish instructor for beginning-level Spanish, Brigham Young University</span><span data-l="es" lang="es">Instructor de español de nivel inicial (posgrado), Brigham Young University</span><span data-l="arn" lang="arn">Instructor de español de nivel inicial (posgrado), Brigham Young University</span></dd><dt><span data-l="en">2008–2010</span><span data-l="es" lang="es">2008–2010</span><span data-l="arn" lang="arn">2008–2010</span></dt><dd><span data-l="en">Spanish-language medical interpreter, Linguistica International, Utah</span><span data-l="es" lang="es">Intérprete médico de español, Linguistica International, Utah</span><span data-l="arn" lang="arn">Intérprete médico de español, Linguistica International, Utah</span></dd><dt><span data-l="en">2006–2009</span><span data-l="es" lang="es">2006–2009</span><span data-l="arn" lang="arn">2006–2009</span></dt><dd><span data-l="en">Spanish instructor, BYU Missionary Training Center</span><span data-l="es" lang="es">Instructor de español, Centro de Capacitación Misional de BYU</span><span data-l="arn" lang="arn">Instructor de español, Centro de Capacitación Misional de BYU</span></dd><dt><span data-l="en">2008</span><span data-l="es" lang="es">2008</span><span data-l="arn" lang="arn">2008</span></dt><dd><span data-l="en">Translator, BYU-TV International</span><span data-l="es" lang="es">Traductor, BYU-TV International</span><span data-l="arn" lang="arn">Traductor, BYU-TV International</span></dd></dl>
+<div class="two">
+<div><h3><span data-l="en">Languages</span><span data-l="es" lang="es">Idiomas</span><span data-l="arn" lang="arn">Kewün</span></h3><dl class="tl"><dt><span data-l="en">English</span><span data-l="es" lang="es">Inglés</span><span data-l="arn" lang="arn">Inglés</span></dt><dd><span data-l="en">Native</span><span data-l="es" lang="es">Nativo</span><span data-l="arn" lang="arn">Nativo</span></dd><dt><span data-l="en">Spanish</span><span data-l="es" lang="es">Español</span><span data-l="arn" lang="arn">Kastellano</span></dt><dd><span data-l="en">Superior (ACTFL)</span><span data-l="es" lang="es">Superior (ACTFL)</span><span data-l="arn" lang="arn">Superior (ACTFL)</span></dd><dt>Mapudungun</dt><dd><span data-l="en">Intermediate high speaking, writing, and reading</span><span data-l="es" lang="es">Intermedio alto en habla, escritura y lectura</span><span data-l="arn" lang="arn">Intermedio alto en habla, escritura y lectura</span></dd><dt><span data-l="en">Portuguese</span><span data-l="es" lang="es">Portugués</span><span data-l="arn" lang="arn">Portugués</span></dt><dd><span data-l="en">Intermediate high speaking, writing, and reading</span><span data-l="es" lang="es">Intermedio alto en habla, escritura y lectura</span><span data-l="arn" lang="arn">Intermedio alto en habla, escritura y lectura</span></dd></dl></div>
+<div><h3><span data-l="en">Memberships</span><span data-l="es" lang="es">Membresías</span><span data-l="arn" lang="arn">Trawün</span></h3><dl class="tl"><dt>2020–2021</dt><dd>LASSO</dd><dt>2014–2015</dt><dd>AATSP</dd><dt>2012–2013</dt><dd>AAAL</dd></dl></div>
+</div>
+<details><summary><span data-l="en">Awards and grants</span><span data-l="es" lang="es">Premios y becas</span><span data-l="arn" lang="arn">Premio ka beca</span> <span class="c">12</span></summary><dl class="tl">
+<dt>2016</dt><dd>Ball State ASPiRE start-up grant ($2,500)</dd>
+<dt>2015</dt><dd>University of Minnesota Doctoral Dissertation Fellowship ($23,000)</dd>
+<dt>2015</dt><dd>Travel Award, University of Minnesota Department of Spanish and Portuguese Studies ($250), 25th Conference on Spanish in the United States and 10th Spanish in Contact with Other Languages, New York, NY</dd>
+<dt>2014</dt><dd>Travel Award, University of Minnesota Department of Spanish and Portuguese Studies ($500), Hispanic Linguistics Symposium, West Lafayette, IN</dd>
+<dt>2014</dt><dd>Travel Award, University of Minnesota Department of Spanish and Portuguese Studies ($500), XXIX Biennial Louisiana Conference on Hispanic Languages and Literatures, Baton Rouge, LA</dd>
+<dt>2013</dt><dd>SPPT Summer Research Fellowship, University of Minnesota Department of Spanish and Portuguese Studies ($4,000)</dd>
+<dt>2013</dt><dd>Travel Award, University of Minnesota Department of Spanish and Portuguese Studies ($500), 24th Conference on Spanish in the United States and 9th Conference on Spanish in Contact with Other Languages, McAllen, TX</dd>
+<dt>2012</dt><dd>BYU Department of Spanish and Portuguese Outstanding Graduate Student Award</dd>
+<dt>2011</dt><dd>Graduate Mentoring in Research Award, BYU ($4,000)</dd>
+<dt>2011</dt><dd>Travel Award, BYU Department of Spanish and Portuguese ($375), Hispanic Linguistics Symposium, Athens, GA</dd>
+<dt>2011</dt><dd>Travel Award, BYU Humanities ($375), Hispanic Linguistics Symposium, Athens, GA</dd>
+<dt>2011</dt><dd>Graduate Student Award, Hispanic Linguistics Symposium, Athens, GA</dd>
+</dl></details><details><summary><span data-l="en">Service</span><span data-l="es" lang="es">Servicio</span><span data-l="arn" lang="arn">Kellun</span> <span class="c">6</span></summary><dl class="tl"><dt>2020–</dt><dd><span data-l="en">Supervisor of the Texas Tech Translation Taskforce</span><span data-l="es" lang="es">Supervisor del equipo de traducción de Texas Tech (Translation Taskforce)</span><span data-l="arn" lang="arn">Supervisor del equipo de traducción de Texas Tech (Translation Taskforce)</span></dd><dt>2022–</dt><dd><span data-l="en">Hispanic Linguistics graduate student recruiter, Texas Tech</span><span data-l="es" lang="es">Reclutador de estudiantes de posgrado en lingüística hispánica, Texas Tech</span><span data-l="arn" lang="arn">Reclutador de estudiantes de posgrado en lingüística hispánica, Texas Tech</span></dd><dt>2022–2023</dt><dd><span data-l="en">Translation professor search committee member, Texas Tech</span><span data-l="es" lang="es">Miembro del comité de búsqueda de profesor de traducción, Texas Tech</span><span data-l="arn" lang="arn">Miembro del comité de búsqueda de profesor de traducción, Texas Tech</span></dd><dt>2021–2023</dt><dd><span data-l="en">Faculty co-supervisor, Spanish graduate student committee “Céfiro,” Texas Tech</span><span data-l="es" lang="es">Cosupervisor docente del comité de estudiantes de posgrado de español «Céfiro», Texas Tech</span><span data-l="arn" lang="arn">Cosupervisor docente del comité de estudiantes de posgrado de español «Céfiro», Texas Tech</span></dd><dt>2016–2019</dt><dd><span data-l="en">Sustainability Committee, Ball State University</span><span data-l="es" lang="es">Comité de Sustentabilidad, Ball State University</span><span data-l="arn" lang="arn">Comité de Sustentabilidad, Ball State University</span></dd><dt>2015</dt><dd><span data-l="en">Graduate student representative, University of Minnesota</span><span data-l="es" lang="es">Representante de estudiantes de posgrado, University of Minnesota</span><span data-l="arn" lang="arn">Representante de estudiantes de posgrado, University of Minnesota</span></dd></dl></details><details><summary><span data-l="en">Thesis committees</span><span data-l="es" lang="es">Comités de tesis</span><span data-l="arn" lang="arn">Tesis</span> <span class="c">2</span></summary><ol class="pubs">
+<li>Julia Millán Gómez, M.A. thesis (2023): <em>El uso variable del artículo definido con los nombres propios en distintas variedades del español peninsular</em> (reader)</li>
+<li>Sara Cantera Viudez, M.A. thesis (2023): <em>Variación en las formas de tratamiento (tú y usted) en las variedades del español castellano, andaluz y canario</em> (reader)</li>
+</ol></details><details><summary><span data-l="en">Manuscript referee for journals</span><span data-l="es" lang="es">Evaluador de manuscritos para revistas</span><span data-l="arn" lang="arn">Revisor</span> </summary><dl class="tl">
+<dt>2023</dt><dd><em>Languages</em></dd><dt>2022</dt><dd><em>Issues in Hispanic and Lusophone Linguistics</em></dd><dt>2021</dt><dd><em>Issues in Hispanic and Lusophone Linguistics</em>; <em>Hispania</em></dd><dt>2019</dt><dd><em>Issues in Hispanic and Lusophone Linguistics</em></dd><dt>2018</dt><dd><em>Spanish in Context</em>; <em>Heritage Language Journal</em></dd><dt>2017</dt><dd><em>Borealis: An International Journal of Hispanic Linguistics</em></dd><dt>2016</dt><dd><em>Issues in Hispanic and Lusophone Linguistics</em>; <em>Journal of the International Phonetic Association</em></dd><dt>2014</dt><dd><em>Sociolinguistic Studies</em></dd><dt>2013</dt><dd><em>Verba</em></dd>
+</dl></details>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<span>© 2026 Brandon M. A. Rogers</span>
+<span>brandon.rogers@byu.edu · <a href="https://brogers36.github.io/apps/"><span data-l="en">Mapudungun apps</span><span data-l="es" lang="es">Apps de mapudungun</span><span data-l="arn" lang="arn">Mapudungun pu app</span></a></span>
+</div></footer>
+
+<script>
+{
+const views=['home','apps','research','teaching','cv'];
+const navs=[...document.querySelectorAll('nav a')];
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  let v=views.includes(h)?h:null, target=null;
+  if(!v){const el=document.getElementById(h);const box=el&&el.closest('.view');if(box){v=box.id.slice(2);target=el}else v='home'}
+  views.forEach(k=>document.getElementById('v-'+k).hidden=k!==v);
+  navs.forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('video').forEach(x=>{if(!x.closest('.view:not([hidden])'))x.pause()});
+  if(target)target.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+const btns=[...document.querySelectorAll('.lang button')];
+function setLang(l){document.documentElement.dataset.ui=l;document.documentElement.lang=l==='arn'?'arn':l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('ui-lang',l)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+let saved=null;try{saved=localStorage.getItem('ui-lang')}catch(e){}
+setLang(['en','es','arn'].includes(saved)?saved:((navigator.language||'').startsWith('es')?'es':'en'));
+route();
+}
+</script>
+</body>
+</html>
